@@ -1,0 +1,17 @@
+cd ~/PBC450_2025/soil_metagenomics/20251107_1254_MN29288_FBE86142_e0306a7f/pod5/demux/
+# - Server: Here I set the working directory
+
+NanoPlot -o barcode20_np --fastq e0306a7f-0f47-436a-bfef-23e64d0532f5_SQK-RBK114-24_barcode20.fastq
+# - Server: Here I ran the nanoplot on barcode 20
+
+scp -r iau4075@10.2.0.53:/home/iau4075/PBC450_2025/soil_metagenomics/20251107_1254_MN29288_FBE86142_e0306a7f/pod5/demux\
+/barcode20_np .
+# - Laptop: This command moved the barcord 20 stuff to my laptop
+
+nextflow run epi2me-labs/wf-metagenomics --fastq e0306a7f-0f47-436a-bfef-23e64d0532f5_SQK-RBK114-24_barcode20.fastq --o\
+ut_dir barcode20_metagen
+# - Server: This command ran the epi2me wf-metagenomics pipeline using nextflow
+
+scp -r iau4075@10.2.0.53:/home/iau4075/PBC450_2025/soil_metagenomics/20251107_1254_MN29288_FBE86142_e0306a7f/pod5/demux\
+/barcode20_metagen .
+# - Laptop: This command saved everything to my desktop
